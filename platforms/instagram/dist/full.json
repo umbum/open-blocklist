@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "platform": "instagram",
-  "total_participants": 0,
-  "total_accounts": 0,
-  "updated_at": "2026-12-14T00:59:12.371066+00:00",
+  "total_participants": 1,
+  "total_accounts": 3,
+  "updated_at": "2026-12-14T01:02:04.407495+00:00",
   "recommended_policy": {
     "max_per_session": 20,
     "delay_seconds": [
@@ -11,5 +11,27 @@
       6
     ]
   },
-  "accounts": []
+  "accounts": [
+    {
+      "key": "gogoker188",
+      "handle": "gogoker188",
+      "profile_url": "https://www.instagram.com/gogoker188/",
+      "block_count": 1,
+      "ratio": 1.0
+    },
+    {
+      "key": "hate_insta87j",
+      "handle": "hate_insta87j",
+      "profile_url": "https://www.instagram.com/hate_insta87j/",
+      "block_count": 1,
+      "ratio": 1.0
+    },
+    {
+      "key": "mynameisdark1",
+      "handle": "mynameisdark1",
+      "profile_url": "https://www.instagram.com/mynameisdark1/",
+      "block_count": 1,
+      "ratio": 1.0
+    }
+  ]
 }

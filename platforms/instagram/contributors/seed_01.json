@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "platform": "instagram",
+  "participant_hash": "seed_01",
+  "updated_at": "2026-12-14T01:02:00Z",
+  "blocked": [
+    {
+      "handle": "mynameisdark1"
+    },
+    {
+      "handle": "gogoker188"
+    },
+    {
+      "handle": "hate_insta87j"
+    }
+  ]
+}
