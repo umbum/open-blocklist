@@ -16,8 +16,9 @@ Follow these steps in order when a user asks you to block accounts using `open-b
 5. **Filter according to the user's criteria**:
    - Filter by `ratio` (e.g., `ratio >= 0.1`), `block_count` (e.g., `block_count >= 5`), and optionally `tags` (e.g., `spam`, `scam`, `ad`).
    - If the user did not specify criteria, propose a safe default (e.g., top 20 accounts from `top-50.json`).
-6. **Confirm before acting**:
-   - Present the filtered list (`handle`, `block_count`, `ratio`, `tags`) to the user and ask for confirmation before blocking.
+6. **Confirm target account and block list before acting**:
+   - Check which user account (`@handle`) is currently active/logged in on the platform. If multiple accounts may exist or the user did not specify one, explicitly state the active `@handle` and ask whether to apply blocks to this account or switch first.
+   - Present the filtered list (`handle`, `block_count`, `ratio`, `tags`) alongside the active account and ask for confirmation before blocking.
 7. **Execute safely**:
    - Respect `recommended_policy.max_per_session` and `recommended_policy.delay_seconds`.
    - Stop immediately if the platform shows a CAPTCHA, login challenge, or rate-limit / action-block warning.

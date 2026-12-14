@@ -24,8 +24,11 @@ Each entry in `accounts` has the following shape:
 
 1. Check `total_participants` in `summary.json`. Warn the user if `total_participants` is very small (e.g., `< 10`), as `ratio` may be noisy.
 2. Apply the user's filters (`ratio`, `block_count`, `tags`, limit).
-3. Show the exact list of target accounts (`handle`, `block_count`, `ratio`, `tags`) to the user and get explicit confirmation before blocking.
-4. Ensure the user is already logged in to Instagram in the browser/app you are controlling. Do not ask for or store the user's password.
+3. Check which Instagram account (`@username`) is currently active in the browser/app (e.g., via the Profile tab or account switcher). Instagram users frequently have multiple linked accounts (personal, secondary, business).
+   - Always include the currently active `@username` in your confirmation prompt and ask: *"Apply these blocks to `@<active_username>`, or should I switch to another account first?"*
+   - If the user asks to switch accounts, switch and verify the new active `@username` before blocking anyone.
+4. Show the exact list of target accounts (`handle`, `block_count`, `ratio`, `tags`) together with the active account and get explicit confirmation before blocking.
+5. Ensure the user is already logged in to Instagram in the browser/app you are controlling. Do not ask for or store the user's password.
 
 ## 3. Blocking Procedure
 
@@ -49,6 +52,7 @@ For each confirmed account:
 ## 5. Final Report Format
 
 After finishing (or stopping early), report a concise summary to the user:
+- **Applied to**: `@<active_username>`
 - **Blocked**: count + handles
 - **Already blocked**: count
 - **Not found / changed**: count + handles
