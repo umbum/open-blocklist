@@ -36,9 +36,9 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python3 scripts/aggregate.py --check
 
-      - name: Regenerate dist outputs on main
+      - name: Regenerate dist outputs on main if out of date
         if: github.event_name != 'pull_request'
-        run: python3 scripts/aggregate.py
+        run: python3 scripts/aggregate.py --check || python3 scripts/aggregate.py
 
       - name: Commit updated dist outputs
         if: github.event_name != 'pull_request'
