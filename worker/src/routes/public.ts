@@ -5,6 +5,48 @@ import { AGENT_GUIDES, LLMS_TXT, REGISTRY } from "../platform-assets.js";
 
 export const publicRoutes = new Hono<{ Bindings: Env }>();
 
+function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+publicRoutes.get("/robots.txt", (c) => {
+  const origin = new URL(c.req.url).origin;
+  const body = [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /api/",
+    "Disallow: /auth/",
+    "",
+    `Sitemap: ${origin}/sitemap.xml`,
+    "",
+  ].join("\n");
+  c.header("Cache-Control", "public, max-age=3600");
+  return c.text(body, 200, { "Content-Type": "text/plain; charset=utf-8" });
+});
+
+publicRoutes.get("/sitemap.xml", (c) => {
+  const origin = new URL(c.req.url).origin;
+  const urls = [
+    { loc: `${origin}/`, changefreq: "weekly", priority: "1.0" },
+    { loc: `${origin}/contribute`, changefreq: "weekly", priority: "0.8" },
+    { loc: `${origin}/llms.txt`, changefreq: "daily", priority: "0.7" },
+  ];
+  const entries = urls
+    .map(
+      (u) =>
+        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`,
+    )
+    .join("\n");
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  c.header("Cache-Control", "public, max-age=3600");
+  return c.body(xml, 200, { "Content-Type": "application/xml; charset=utf-8" });
+});
+
 publicRoutes.get("/llms.txt", (c) => {
   c.header("Cache-Control", "public, max-age=300");
   return c.text(LLMS_TXT, 200, { "Content-Type": "text/plain; charset=utf-8" });

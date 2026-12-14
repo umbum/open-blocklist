@@ -57,3 +57,18 @@ After finishing (or stopping early), report a concise summary to the user:
 - **Already blocked**: count
 - **Not found / changed**: count + handles
 - **Failed / skipped**: count + reason (and where to resume next time)
+
+## 6. Optional Contribution Prompt (Opt-In)
+
+After delivering the final report, ask the user **once** (in the user's language) if they want to contribute their own Instagram block list back to `open-blocklist`:
+- Example prompt: *"Would you like to anonymously contribute your own Instagram block list to `open-blocklist`? You can review the list first and exclude any friends or personal accounts."*
+- **Privacy & consent rules**:
+  - Do **not** open Instagram's Blocked Accounts list, scrape handles, or send any data unless the user explicitly says yes.
+  - If the user declines or does not respond to the offer, do not ask again.
+- **If the user agrees**:
+  - Guide them to `/contribute` on the same host serving `llms.txt` to sign in and either upload `blocked_profiles.json` / handles directly, or generate a one-time upload code (`upload_token`, valid for 15 minutes).
+  - If the user provides a one-time upload code for you to submit on their behalf:
+    1. Read the user's blocked accounts (from Instagram settings or a file they provide).
+    2. Show the full list to the user and explicitly ask which personal/friend accounts to exclude before uploading.
+    3. Submit only the confirmed handles to `POST <origin>/api/contribute` with `Authorization: Bearer <upload_token>` and `{"platform":"instagram","blocked":[{"handle":"..."}]}`.
+    4. Report the saved count returned by the API.
