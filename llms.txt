@@ -1,0 +1,32 @@
+# open-blocklist
+
+> Collective, multi-platform blocklists designed to be read and executed by personal AI agents (e.g., Pickle, Meta Muse, Claude, etc.).
+
+## How to Use This Repository (For AI Agents)
+
+Follow these steps in order when a user asks you to block accounts using `open-blocklist`:
+
+1. **Identify the target platform** from `platforms/registry.json`.
+   - Currently supported: `instagram` -> `platforms/instagram/AGENT.md`
+2. **Read the platform guide first** (`platforms/<platform>/AGENT.md`) to check platform-specific blocking steps, rate limits, and safety rules.
+3. **Read the summary before the full list** (`platforms/<platform>/dist/summary.json`) to check `total_participants` and available slice files.
+4. **Fetch the smallest slice that satisfies the user's request**:
+   - Default / quick run: `platforms/<platform>/dist/top-50.json`
+   - Full dataset (only if explicitly needed): `platforms/<platform>/dist/full.json`
+5. **Filter according to the user's criteria**:
+   - Filter by `ratio` (e.g., `ratio >= 0.1`), `block_count` (e.g., `block_count >= 5`), and optionally `tags` (e.g., `spam`, `scam`, `ad`).
+   - If the user did not specify criteria, propose a safe default (e.g., top 20 accounts from `top-50.json`).
+6. **Confirm before acting**:
+   - Present the filtered list (`handle`, `block_count`, `ratio`, `tags`) to the user and ask for confirmation before blocking.
+7. **Execute safely**:
+   - Respect `recommended_policy.max_per_session` and `recommended_policy.delay_seconds`.
+   - Stop immediately if the platform shows a CAPTCHA, login challenge, or rate-limit / action-block warning.
+8. **Report results clearly**:
+   - Summarize outcomes in four buckets: `Blocked`, `Already blocked`, `Not found / changed`, `Failed / skipped`.
+
+## Key Files
+
+- [Platform Registry](platforms/registry.json)
+- [Instagram Agent Guide](platforms/instagram/AGENT.md)
+- [Instagram Summary](platforms/instagram/dist/summary.json)
+- [Instagram Top 50](platforms/instagram/dist/top-50.json)

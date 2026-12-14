@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "platform": "instagram",
+  "slice": "top-50",
+  "total_participants": 0,
+  "total_accounts": 0,
+  "updated_at": "2026-12-14T00:51:36.136287+00:00",
+  "recommended_policy": {
+    "max_per_session": 20,
+    "delay_seconds": [
+      3,
+      6
+    ]
+  },
+  "accounts": []
+}

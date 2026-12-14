@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "platform": "instagram",
+  "display_name": "Instagram",
+  "total_participants": 0,
+  "total_accounts": 0,
+  "updated_at": "2026-12-14T00:51:36.136287+00:00",
+  "recommended_policy": {
+    "max_per_session": 20,
+    "delay_seconds": [
+      3,
+      6
+    ]
+  },
+  "threshold_counts": {
+    "ratio_ge_0_10": 0,
+    "ratio_ge_0_05": 0,
+    "count_ge_5": 0,
+    "count_ge_2": 0
+  },
+  "files": {
+    "top_50": "top-50.json",
+    "full": "full.json"
+  }
+}

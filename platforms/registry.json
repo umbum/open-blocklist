@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "platforms": {
+    "instagram": {
+      "display_name": "Instagram",
+      "profile_url_template": "https://www.instagram.com/{handle}/",
+      "case_sensitive_handle": false,
+      "handle_prefix": "@",
+      "recommended_policy": {
+        "max_per_session": 20,
+        "delay_seconds": [3, 6]
+      },
+      "agent_guide": "platforms/instagram/AGENT.md",
+      "dist_dir": "platforms/instagram/dist",
+      "contributors_dir": "platforms/instagram/contributors"
+    }
+  }
+}
