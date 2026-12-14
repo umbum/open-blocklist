@@ -1,0 +1,13 @@
+# Copy this file to worker/.dev.vars for local development (never commit .dev.vars)
+# Generate a random secret: openssl rand -hex 32
+SERVER_SECRET=replace-with-local-dev-secret-at-least-32-chars
+
+# Google OAuth 2.0 (https://console.cloud.google.com/apis/credentials)
+# Authorized redirect URI: https://<your-host>/auth/google/callback (or http://localhost:8787/auth/google/callback)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# Kakao OAuth 2.0 (https://developers.kakao.com)
+# Redirect URI: https://<your-host>/auth/kakao/callback (or http://localhost:8787/auth/kakao/callback)
+KAKAO_CLIENT_ID=
+KAKAO_CLIENT_SECRET=

@@ -1,0 +1,14 @@
+name = "open-blocklist"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.md", "**/*.txt"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "open-blocklist-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
