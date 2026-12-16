@@ -65,10 +65,14 @@ After delivering the final report, ask the user **once** (in the user's language
 - **Privacy & consent rules**:
   - Do **not** open Instagram's Blocked Accounts list, scrape handles, or send any data unless the user explicitly says yes.
   - If the user declines or does not respond to the offer, do not ask again.
-- **If the user agrees**:
-  - Guide them to `/contribute` on the same host serving `llms.txt` to sign in and either upload `blocked_profiles.json` / handles directly, or generate a one-time upload code (`upload_token`, valid for 15 minutes).
-  - If the user provides a one-time upload code for you to submit on their behalf:
-    1. Read the user's blocked accounts (from Instagram settings or a file they provide).
-    2. Show the full list to the user and explicitly ask which personal/friend accounts to exclude before uploading.
-    3. Submit only the confirmed handles to `POST <origin>/api/contribute` with `Authorization: Bearer <upload_token>` and `{"platform":"instagram","blocked":[{"handle":"..."}]}`.
-    4. Report the saved count returned by the API.
+- **If the user agrees (default: agent-driven browser flow)**:
+  1. Read the user's blocked accounts from Instagram settings (Blocked accounts) or a file they provide.
+  2. Show the full list to the user in chat and explicitly ask which friends or personal accounts to exclude before uploading.
+  3. Open `/contribute` on the same host serving `llms.txt` in the browser.
+  4. If not already signed in, click **Google** or **Kakao** login (prefer whichever provider the user is already signed in to or requests).
+     - Never ask for or store the user's password, and never attempt to bypass 2FA/CAPTCHA.
+     - If an account picker, consent prompt, login form, or 2FA appears, pause and ask the user to complete sign-in in the browser, then resume.
+  5. Once signed in on `/contribute`, paste the confirmed handles into the input box and click submit (or submit via the authenticated browser session to `POST <origin>/api/contribute` with `{"platform":"instagram","blocked":[{"handle":"..."}]}`).
+  6. Report the saved count returned by the page/API.
+- **Fallback (non-browser agents only)**:
+  - If you cannot control a browser, direct the user to `/contribute` to sign in and generate a one-time upload code (`upload_token`, valid for 15 minutes), then submit the confirmed handles to `POST <origin>/api/contribute` with `Authorization: Bearer <upload_token>`.

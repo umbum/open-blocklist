@@ -58,6 +58,8 @@ const SHARED_STYLES = `
     .faq-item:first-of-type { border-top: 0; padding-top: 0; }
     .faq-item h3 { font-size: 1rem; margin: 0 0 6px; color: var(--text); }
     .faq-item p { margin: 0; font-size: 0.94rem; }
+    details { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+    summary { cursor: pointer; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
     .hidden { display: none; }
 `;
 
@@ -254,33 +256,38 @@ function renderContributeHtml(origin: string): string {
     </section>
 
     <section class="card hidden" id="upload-card">
-      <h2>2. 내 차단 목록 제출 (지인 제외 후 저장)</h2>
-      <p>인스타그램 공식 <code>blocked_profiles.json</code> 파일을 올리거나, 핸들을 줄바꿈으로 붙여넣으세요. 재제출 시 기존 내 목록을 덮어씁니다.</p>
+      <h2>2. 차단 목록 제출 (지인 제외 후 저장)</h2>
+      <p>제출할 핸들을 줄바꿈(또는 쉼표)으로 입력하고 바로 제출하세요. 재제출 시 기존 내 목록을 덮어씁니다.</p>
       <div class="row" style="margin-bottom: 10px;">
-        <select id="platform-select" style="max-width: 220px;">
+        <select id="platform-select" aria-label="플랫폼 선택" style="max-width: 220px;">
           <option value="instagram">Instagram</option>
         </select>
-        <input type="file" id="file-input" accept=".json,.txt" />
       </div>
-      <textarea id="raw-input" rows="5" placeholder="@spam_account_1&#10;@spam_account_2&#10;또는 blocked_profiles.json 내용 붙여넣기"></textarea>
+      <textarea id="raw-input" aria-label="차단할 계정 핸들 목록" rows="5" placeholder="@spam_account_1&#10;@spam_account_2&#10;또는 blocked_profiles.json 내용 붙여넣기"></textarea>
       <div class="row" style="margin-top: 10px;">
-        <button id="btn-parse">목록 미리보기</button>
+        <button class="primary" id="btn-submit" data-testid="submit-blocklist">제출하기</button>
+        <button id="btn-parse" data-testid="preview-blocklist">목록 미리보기 (지인 제외)</button>
       </div>
       <div id="preview-area" class="hidden">
         <p style="margin-top: 12px;">제출할 계정 (<span id="selected-count">0</span>개 선택됨 — 지인 계정은 체크를 해제하세요):</p>
         <div class="list" id="preview-list"></div>
-        <button class="primary" id="btn-submit">선택한 계정 제출하기</button>
       </div>
-      <div id="submit-status" class="status"></div>
-    </section>
+      <div id="submit-status" class="status" role="status"></div>
 
-    <section class="card hidden" id="agent-card">
-      <h2>3. AI 에이전트에게 대신 제출시키기 (선택)</h2>
-      <p>1회용 업로드 코드(15분 유효)를 발급해 피클·뮤즈 등 에이전트에게 넘기면, 에이전트가 내 차단 목록을 직접 제출할 수 있습니다.</p>
-      <button id="btn-token">1회용 업로드 코드 발급</button>
-      <div id="token-area" class="hidden" style="margin-top: 12px;">
-        <pre id="agent-prompt"></pre>
-      </div>
+      <details>
+        <summary>고급 옵션: 파일 업로드 / 브라우저 없는 에이전트용 1회용 코드</summary>
+        <div style="margin-top: 12px;">
+          <p>인스타그램 공식 <code>blocked_profiles.json</code> 파일 직접 업로드:</p>
+          <input type="file" id="file-input" accept=".json,.txt" />
+        </div>
+        <div style="margin-top: 16px;" id="agent-card">
+          <p>브라우저 제어가 불가능한 에이전트용 1회용 업로드 코드(15분 유효):</p>
+          <button id="btn-token">1회용 업로드 코드 발급</button>
+          <div id="token-area" class="hidden" style="margin-top: 12px;">
+            <pre id="agent-prompt"></pre>
+          </div>
+        </div>
+      </details>
     </section>
   </main>
 
@@ -362,12 +369,25 @@ function renderContributeHtml(origin: string): string {
       renderPreview(parseClientInput(text));
     });
 
+    $("raw-input").addEventListener("input", () => {
+      $("preview-area").classList.add("hidden");
+    });
+
     $("btn-parse").addEventListener("click", () => {
       renderPreview(parseClientInput($("raw-input").value));
     });
 
     $("btn-submit").addEventListener("click", async () => {
-      const selected = Array.from($("preview-list").querySelectorAll("input:checked")).map((cb) => ({ handle: cb.value }));
+      const previewVisible = !$("preview-area").classList.contains("hidden");
+      const selected = previewVisible
+        ? Array.from($("preview-list").querySelectorAll("input:checked")).map((cb) => ({ handle: cb.value }))
+        : Array.from(new Set(parseClientInput($("raw-input").value).map(normalizeClientHandle).filter(Boolean)))
+            .map((handle) => ({ handle }));
+      if (selected.length === 0) {
+        $("submit-status").className = "status warn";
+        $("submit-status").textContent = "제출할 계정을 입력해 주세요.";
+        return;
+      }
       $("btn-submit").disabled = true;
       $("submit-status").textContent = "제출 중...";
       try {

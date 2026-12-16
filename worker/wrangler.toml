@@ -10,5 +10,5 @@ fallthrough = true
 [[d1_databases]]
 binding = "DB"
 database_name = "open-blocklist-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "f71cb047-603d-42aa-9595-4511f8a5900e"
 migrations_dir = "migrations"

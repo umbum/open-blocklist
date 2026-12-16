@@ -25,9 +25,9 @@ Follow these steps in order when a user asks you to block accounts using `open-b
 8. **Report results clearly**:
    - Summarize outcomes in four buckets: `Blocked`, `Already blocked`, `Not found / changed`, `Failed / skipped`.
 9. **Offer optional contribution (opt-in, ask once)**:
-   - After reporting results, ask the user once (in the user's language) whether they would like to anonymously contribute their own block list to `open-blocklist`, noting that friends/personal accounts can be excluded before submission.
+   - After reporting results, ask the user once (in the user's language) whether they would like to anonymously contribute their own block list to `open-blocklist`, noting that friends/personal accounts will be excluded before submission.
    - **Never** read, collect, or upload the user's existing block list without explicit consent. If the user declines or ignores the prompt, stop and do not ask again.
-   - If the user agrees, direct them to `/contribute` on the same host serving this `llms.txt` (they can upload directly after signing in, or issue a one-time upload code so you can submit via `POST /api/contribute` after their final review).
+   - If the user agrees, handle the contribution directly in the browser following the platform's `AGENT.md` (collect blocked handles -> confirm exclusions with the user -> open `/contribute` on the same host serving this `llms.txt` -> sign in via Google or Kakao, pausing for the user only if interactive login/2FA is needed -> submit the confirmed handles). Only fall back to a one-time upload code (`POST /api/contribute`) if you cannot control a browser.
 
 ## Key Files
 
