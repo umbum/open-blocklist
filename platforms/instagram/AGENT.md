@@ -57,3 +57,24 @@ After finishing (or stopping early), report a concise summary to the user:
 - **Already blocked**: count
 - **Not found / changed**: count + handles
 - **Failed / skipped**: count + reason (and where to resume next time)
+
+## 6. Optional Contribution Prompt (Opt-In)
+
+After delivering the final report, ask the user **once** (in the user's language) if they want to contribute their own Instagram block list back to `open-blocklist`:
+- Example prompt: *"Would you like to anonymously contribute your own Instagram block list to `open-blocklist`? You can review the list first and exclude any friends or personal accounts."*
+- **Privacy & consent rules**:
+  - Do **not** open Instagram's Blocked Accounts list, scrape handles, or send any data unless the user explicitly says yes.
+  - If the user declines or does not respond to the offer, do not ask again.
+- **If the user agrees (default: agent-driven browser flow)**:
+  1. Read the user's blocked accounts from Instagram settings (Blocked accounts) or a file they provide.
+  2. Show the full list to the user in chat and explicitly ask which friends or personal accounts to exclude before uploading.
+  3. Open `/contribute` on the same host serving `llms.txt` in the browser first to check whether a session is already active.
+  4. **OAuth-only (NO standalone `open-blocklist` account)**:
+     - `open-blocklist` does **not** have its own accounts, registration, usernames, or passwords. **Never** request or collect login credentials for `open-blocklist` (the worker domain itself).
+     - If not already signed in on `/contribute`, simply click **Google** (`/auth/google`) or **Kakao** (`/auth/kakao`) — prefer whichever provider the user is already signed in to in the browser or requests.
+     - Never ask for or store any password (neither site nor Google/Kakao), and never attempt to bypass 2FA/CAPTCHA.
+     - If an OAuth account picker, consent prompt, login form, or 2FA appears, pause and ask the user to complete that single OAuth step directly in the browser, then resume.
+  5. Once signed in on `/contribute`, paste the confirmed handles into the input box and click submit (or submit via the authenticated browser session to `POST <origin>/api/contribute` with `{"platform":"instagram","blocked":[{"handle":"..."}]}`).
+  6. Report the saved count returned by the page/API.
+- **Fallback (non-browser agents only)**:
+  - If you cannot control a browser, direct the user to `/contribute` to sign in and generate a one-time upload code (`upload_token`, valid for 15 minutes), then submit the confirmed handles to `POST <origin>/api/contribute` with `Authorization: Bearer <upload_token>`.

@@ -1,6 +1,7 @@
 # open-blocklist
 
-개인용 AI 에이전트(피클, 메타 뮤즈, Claude 등)가 읽고 대신 차단할 수 있도록 설계된 **멀티 플랫폼 집단지성 차단 목록 저장소**입니다.
+여러 사용자가 차단한 스팸·광고·사기 계정을 집계하는 **오픈소스 공유 차단 리스트(집단지성 차단 목록)**입니다.  
+개인용 AI 에이전트(피클, 메타 뮤즈, Claude 등)가 읽고 대신 차단할 수 있도록 설계된 **멀티 플랫폼 집단지성 차단 목록(collective / shared blocklist for AI agents)**으로, 현재 인스타그램(Instagram) 공유 차단 리스트를 지원합니다.
 
 브라우저 자동화 스크립트를 직접 설치·유지보수하지 않고, **데이터 스키마·집계 파이프라인·에이전트용 실행 가이드(`llms.txt`, `AGENT.md`)**만 관리합니다.
 
@@ -20,6 +21,7 @@ https://raw.githubusercontent.com/umbum/open-blocklist/main/llms.txt 보고
 2. `platforms/<platform>/dist/summary.json` 및 `top-50.json` 조회
 3. 대상 목록을 사용자에게 먼저 보여주고 확인받은 뒤, 레이트 리밋을 지키며 순차 차단
 4. 결과를 `차단 완료 / 이미 차단됨 / 계정 없음 / 실패`로 정리해 보고
+5. (선택) 결과 보고 후 사용자에게 본인 차단 목록의 익명 기여 의사를 1회 확인하고, 동의 시 `/contribute` 흐름 안내
 
 ---
 
@@ -95,3 +97,14 @@ python3 -m unittest discover tests
 1. `platforms/registry.json`에 플랫폼 메타데이터(`profile_url_template`, `recommended_policy` 등)를 추가합니다.
 2. `platforms/<platform>/AGENT.md`와 `platforms/<platform>/contributors/` 디렉터리를 생성합니다.
 3. `python3 scripts/aggregate.py`를 실행하면 `platforms/<platform>/dist/` 산출물이 자동 생성됩니다.
+
+---
+
+## 자주 묻는 질문 (FAQ)
+
+- **인스타그램 공유 차단 리스트가 있나요?**  
+  네. `open-blocklist`는 여러 참여자의 차단 목록을 중복 없이 집계해 공개하는 오픈소스 공유 차단 리스트입니다.
+- **내 계정이 정지되거나 위험하지 않나요?**  
+  에이전트가 실행 전 현재 활성 계정과 대상 목록을 반드시 사용자에게 확인받으며, 세션당 최대 20개 제한·3~6초 랜덤 지연·CAPTCHA/제한 경고 시 즉시 중단 규칙(`platforms/instagram/AGENT.md`)을 따릅니다.
+- **내 차단 목록을 기여할 때 개인정보나 지인 계정이 노출되나요?**  
+  웹 기여 페이지(`/contribute`)에서 로그인 식별자의 단방향 해시만 사용해 1인 1원장을 유지하며 이메일·이름 등 개인정보는 저장하지 않습니다. 제출 전 미리보기에서 지인·개인 계정을 체크 해제하고 스팸·광고 계정만 선택해 제출할 수 있습니다.
