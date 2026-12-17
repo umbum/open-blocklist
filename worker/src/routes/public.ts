@@ -47,6 +47,22 @@ publicRoutes.get("/sitemap.xml", (c) => {
   return c.body(xml, 200, { "Content-Type": "application/xml; charset=utf-8" });
 });
 
+publicRoutes.get("/naver0c6fe6bc6fb31f089174da9033599632.html", (c) => {
+  return c.text(
+    "naver-site-verification: naver0c6fe6bc6fb31f089174da9033599632.html",
+    200,
+    { "Content-Type": "text/html; charset=utf-8" },
+  );
+});
+
+publicRoutes.get("/googleda7c4e6e1e3a26d0.html", (c) => {
+  return c.text(
+    "google-site-verification: googleda7c4e6e1e3a26d0.html",
+    200,
+    { "Content-Type": "text/html; charset=utf-8" },
+  );
+});
+
 publicRoutes.get("/llms.txt", (c) => {
   c.header("Cache-Control", "public, max-age=300");
   return c.text(LLMS_TXT, 200, { "Content-Type": "text/plain; charset=utf-8" });
