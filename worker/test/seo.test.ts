@@ -50,4 +50,22 @@ describe("SEO & GEO routes", () => {
     expect(xml).toContain("<loc>https://blocklist.example.com/contribute</loc>");
     expect(xml).toContain("<loc>https://blocklist.example.com/llms.txt</loc>");
   });
+
+  it("serves Naver Search Advisor and Google Search Console verification files", async () => {
+    const naver = await publicRoutes.request(
+      "https://blocklist.example.com/naver0c6fe6bc6fb31f089174da9033599632.html",
+    );
+    expect(naver.status).toBe(200);
+    expect(await naver.text()).toBe(
+      "naver-site-verification: naver0c6fe6bc6fb31f089174da9033599632.html",
+    );
+
+    const google = await publicRoutes.request(
+      "https://blocklist.example.com/googleda7c4e6e1e3a26d0.html",
+    );
+    expect(google.status).toBe(200);
+    expect(await google.text()).toBe(
+      "google-site-verification: googleda7c4e6e1e3a26d0.html",
+    );
+  });
 });
