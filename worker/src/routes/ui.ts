@@ -241,8 +241,8 @@ function renderContributeHtml(origin: string): string {
     <p>개인용 AI 에이전트(피클, 뮤즈 등)가 읽고 대신 차단하는 집단지성 차단 목록입니다. <a href="/llms.txt">llms.txt 보기</a></p>
 
     <section class="card" id="auth-card">
-      <h2>1. 로그인 (1인 1원장 중복 방지용)</h2>
-      <p>이메일·이름 등 개인정보는 저장하지 않으며, 고유 식별자의 단방향 해시만 사용합니다.</p>
+      <h2>1. 소셜 인증 (별도 계정 없음 — Google 또는 카카오)</h2>
+      <p>open-blocklist 자체 회원가입·아이디·비밀번호는 없습니다. 1인 1원장 중복 방지용으로 Google 또는 카카오 OAuth만 사용하며, 이메일·이름 등 개인정보는 저장하지 않고 고유 식별자의 단방향 해시만 보관합니다.</p>
       <div id="logged-out" class="row">
         <a class="btn" id="btn-google" href="/auth/google">Google로 계속하기</a>
         <a class="btn kakao" id="btn-kakao" href="/auth/kakao">카카오로 계속하기</a>
